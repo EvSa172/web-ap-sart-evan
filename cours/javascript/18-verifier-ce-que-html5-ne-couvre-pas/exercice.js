@@ -1,0 +1,46 @@
+// Base fournie : compteur de caractères et message personnalisé pour le pseudo
+const formulaire = document.querySelector("#formulaire-joueur");
+const champPseudo = document.querySelector("#pseudo");
+const compteurPseudo = document.querySelector("#compteur-pseudo");
+const champDateNaissance = document.querySelector("#date-naissance");
+const champDateArrivee = document.querySelector("#date-arrivee");
+const messageFormulaire = document.querySelector("#message-formulaire");
+
+const limitePseudo = 20;
+
+function mettreAJourCompteur() {
+    const caracteresRestants = limitePseudo - champPseudo.value.length;
+    compteurPseudo.textContent = caracteresRestants + " caractère(s) restant(s)";
+}
+
+champPseudo.addEventListener("input", mettreAJourCompteur);
+mettreAJourCompteur();
+
+champPseudo.addEventListener("invalid", function () {
+    if (champPseudo.validity.valueMissing) {
+        champPseudo.setCustomValidity("Merci d'indiquer le pseudo du joueur avant de valider le formulaire.");
+    }
+});
+
+champPseudo.addEventListener("input", function () {
+    champPseudo.setCustomValidity("");
+});
+
+formulaire.addEventListener("submit", function (evenement) {
+    evenement.preventDefault();
+    messageFormulaire.textContent = "Formulaire valide : toutes les vérifications sont passées.";
+    console.log("Formulaire valide : l'envoi réel sera pris en charge par le PHP, à partir de la Partie 20.");
+});
+function verifierDates() {
+    const naissance = champDateNaissance.value;
+    const arrivee = champDateArrivee.value;
+
+    if (naissance !== "" && arrivee !== "" && arrivee < naissance) {
+        champDateArrivee.setCustomValidity("La date d'arrivée dans l'équipe ne peut pas être antérieure à la date de naissance.");
+    } else {
+        champDateArrivee.setCustomValidity("");
+    }
+}
+
+champDateNaissance.addEventListener("change", verifierDates);
+champDateArrivee.addEventListener("change", verifierDates);
